@@ -27,6 +27,8 @@ Nous prenons une trace wireshark pour vérifier que rien d'étrange ne se produi
 
 ![wireshark](https://github.com/user-attachments/assets/7e7549de-ebdb-488f-b5f6-f253e274c743)
 
+La trace wireshark indique que le site web est accessible mais que la page recherchée est introuvable (``404 not found``) ce qui indique que le problème viens certainement de la configuration du site ``http://www.woodytoys.lab`` qui gère surement de la mauvaise manière la redirection vers la page d'acceuil.
+
 **liste des outils :** links, wireshark.
 
 
