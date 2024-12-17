@@ -2,7 +2,7 @@
 
 **Vandermeulen Arnaud 2TM1**
 
-# Cas 1 :
+# Cas 2 :
 
 ## Identification du problème
 
