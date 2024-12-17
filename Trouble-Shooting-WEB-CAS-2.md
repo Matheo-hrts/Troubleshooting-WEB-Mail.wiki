@@ -1,0 +1,46 @@
+**Hertmans Mathéo 2TL1 17/12/2024**
+
+**Vandermeulen Arnaud 2TM1**
+
+# Cas 1 :
+
+## Identification du problème
+
+Lors d'un ``links http://www.woodytoys.lab`` on reçois une erreur 404 comme visible ci-dessous : 
+
+![links-www-woodytoys-lab_non_fonctionnel](https://github.com/user-attachments/assets/1b6f581d-21f1-4caa-8c5c-01ba7e7b7dd2)
+
+Néanmoins, lors d'un ``links http://www.woodytoys.lab/index.html`` celui-ci fonctionne parfaitement :
+
+![links-index-html_fonctionnel](https://github.com/user-attachments/assets/dc62d6f2-36ca-4d06-a24c-63c0e35c2d28)
+
+
+## Collecte des symptômes
+
+Nous remarquons que le site ``http://www.woodyoys.lab`` est donc accessible mais la page initiale n'est pas trouvée.
+
+Nous prenons une trace wireshark pour vérifier que rien d'étrange ne se produit lors d'un ``links http://www.woodytoys.lab`` et effectivement tout se passe de manière attendue : 
+
+![wireshark](https://github.com/user-attachments/assets/7e7549de-ebdb-488f-b5f6-f253e274c743)
+
+**liste des outils :** links, wireshark.
+
+
+## Description du problème 
+
+Le problèmes viens donc du fichier de configuration ``/etc/apache2/site-available/www-woodytoys-lab.conf`` dans le serveur web. Dans celui-ci on retrouve la ligne ``DirectoryIndex home.html`` :
+
+![conf_non_fonctionnel](https://github.com/user-attachments/assets/5db21b2a-f1fa-406e-8850-b29cbbcaa046)
+
+Cependant, en faisant un ``ls /var/www/html/www`` on s'aperçoit que ``home.html`` n'existe pas : 
+
+![preuve_pas_home-html](https://github.com/user-attachments/assets/ac9bd584-8df7-4d76-a8e9-fad1be685463)
+
+
+## Proposition de solution 
+
+Pour règler ce problème il suffit de modifier la ligne ``DirectoryIndex home.html`` en ``DirectoryIndex index.html`` pour que ``links http://www.woodytoys.lab`` redirige automatiquement vers ``index.html``.
+
+![solution_conf](https://github.com/user-attachments/assets/c968df74-4a32-46c6-80f2-5b8ab84afa2f)
+
+![links-www-woodytoys-lab_fonctionnel](https://github.com/user-attachments/assets/9426d251-f16e-4316-b2a2-8f602207c4ce)
