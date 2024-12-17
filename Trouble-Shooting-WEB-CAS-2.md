@@ -14,6 +14,10 @@ Néanmoins, lors d'un ``links http://www.woodytoys.lab/index.html`` celui-ci fon
 
 ![links-index-html_fonctionnel](https://github.com/user-attachments/assets/dc62d6f2-36ca-4d06-a24c-63c0e35c2d28)
 
+Lors d'un ``links http://blog.woodytoys.lab`` le blog s'affiche directement : 
+
+![blog_fonctionnel](https://github.com/user-attachments/assets/14c97716-b480-40c7-a614-ca0f3c5ec2b5)
+
 
 ## Collecte des symptômes
 
