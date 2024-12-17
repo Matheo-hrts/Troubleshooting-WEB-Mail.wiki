@@ -29,6 +29,10 @@ Nous prenons une trace wireshark pour vérifier que rien d'étrange ne se produi
 
 La trace wireshark indique que le site web est accessible mais que la page recherchée est introuvable (``404 not found``) ce qui indique que le problème viens certainement de la configuration du site ``http://www.woodytoys.lab`` qui gère surement de la mauvaise manière la redirection vers la page d'acceuil.
 
+Ici, nous n'effectuons pas de netstat -nltp, car le fait que nous arrivons à joindre la page www, uniquement en rajoutant "index.html" (qui est censé être la page d'acceuil par défaut") dans l'uri, exclue le fait que cela vienne d'un problème de port mal configuré comme dans le cas 1.
+
+De même, si en faisant un "links http://www.woodytoys.lab" nous donne une erreur disant que l'url requise n'a pas été trouvé alors qu'en rajoutant dans l'url, le fichier ciblé "index.html". Cela dirige naturellement sur le fait que les fichiers html sont stockés à l'endroit prévu par la configuration mais que le problème viens de la configuration du fichier par défaut !
+
 **liste des outils :** links, wireshark.
 
 
